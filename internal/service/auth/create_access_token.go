@@ -12,7 +12,7 @@ import (
 
 const (
 	issuer         = "auth-api"
-	expirationTime = 6 * time.Second
+	expirationTime = 30 * time.Minute
 )
 
 // createAccessToken creates a new access token for the given user ID.

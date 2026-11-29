@@ -9,6 +9,8 @@ import (
 	"github.com/galaxy-empire-team/auth-api/internal/db"
 	"github.com/galaxy-empire-team/auth-api/internal/httpserver"
 	authservice "github.com/galaxy-empire-team/auth-api/internal/service/auth"
+	sessionsservice "github.com/galaxy-empire-team/auth-api/internal/service/sessions"
+	sessionstorage "github.com/galaxy-empire-team/auth-api/internal/storage/session"
 	tokenstorage "github.com/galaxy-empire-team/auth-api/internal/storage/token"
 	txmanager "github.com/galaxy-empire-team/auth-api/internal/storage/txmanager"
 	authstorage "github.com/galaxy-empire-team/auth-api/internal/storage/user"
@@ -43,17 +45,19 @@ func run() error {
 	txManager := txmanager.New(db)
 	userStorage := authstorage.New(db)
 	tokenStorage := tokenstorage.New(db)
+	sessionStorage := sessionstorage.New(db)
 
 	// initialize services
 	authService, err := authservice.New(cfg.Cypher, txManager, userStorage, tokenStorage)
 	if err != nil {
 		return fmt.Errorf("authservice.New(): %w", err)
 	}
+	sessionsService := sessionsservice.New(sessionStorage)
 
 	// initialize http server
 	httpServer := httpserver.New(app.ComponentLogger("httpserver"))
 
-	httpServer.RegisterRoutes(authService)
+	httpServer.RegisterRoutes(authService, sessionsService)
 
 	err = httpServer.Start(ctx, cfg.Server)
 	if err != nil {
