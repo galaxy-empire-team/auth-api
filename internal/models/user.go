@@ -1,9 +1,14 @@
 package models
 
-import "github.com/google/uuid"
+import (
+	"time"
+
+	"github.com/google/uuid"
+)
 
 type User struct {
-	ID       uuid.UUID
-	Login    string
-	Password string
+	ID        uuid.UUID
+	Login     string
+	Password  string
+	DeletedAt *time.Time
 }

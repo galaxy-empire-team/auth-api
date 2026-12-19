@@ -49,6 +49,10 @@ func handleLoginError(c *gin.Context, err error) {
 		c.JSON(http.StatusNotFound, ErrorResponse{
 			Err: "user not found",
 		})
+	case errors.Is(err, models.ErrUserDeleted):
+		c.JSON(http.StatusForbidden, ErrorResponse{
+			Err: "user is deleted",
+		})
 	default:
 		c.JSON(http.StatusInternalServerError, ErrorResponse{
 			Err: err.Error(),

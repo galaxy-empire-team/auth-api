@@ -55,7 +55,10 @@ func run() error {
 	sessionsService := sessionsservice.New(sessionStorage)
 
 	// initialize http server
-	httpServer := httpserver.New(app.ComponentLogger("httpserver"))
+	httpServer, err := httpserver.New(cfg.Cypher, app.ComponentLogger("httpserver"))
+	if err != nil {
+		return fmt.Errorf("httpserver.New(): %w", err)
+	}
 
 	httpServer.RegisterRoutes(authService, sessionsService)
 

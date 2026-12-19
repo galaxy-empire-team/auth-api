@@ -9,9 +9,11 @@ func (hs *HttpServer) RegisterRoutes(
 	authService authhandlers.AuthService,
 	sessionsService sessionshandlers.SessionsService,
 ) {
-	hs.apiRouter.POST("/auth/register", authhandlers.Register(authService))
-	hs.apiRouter.POST("/auth/login", authhandlers.Login(authService))
-	hs.apiRouter.POST("/auth/refresh", authhandlers.Refresh(authService))
+	hs.apiRouter.POST("/auth/user/register", authhandlers.Register(authService))
+	hs.apiRouter.POST("/auth/user/login", authhandlers.Login(authService))
+	hs.apiRouter.POST("/auth/user/delete", hs.authMiddleware, authhandlers.Delete(authService))
+
+	hs.apiRouter.POST("/auth/token/refresh", authhandlers.Refresh(authService))
 
 	hs.apiRouter.GET("/sessions/get", sessionshandlers.Get(sessionsService))
 }

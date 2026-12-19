@@ -24,12 +24,13 @@ func (s *Service) createRefreshToken(userID uuid.UUID) (models.RefreshToken, err
 		return models.RefreshToken{}, fmt.Errorf("generateRandomBytes(): %w", err)
 	}
 
+	iatTime := time.Now().UTC()
 	return models.RefreshToken{
 		UserID:    userID,
 		Token:     base64.URLEncoding.EncodeToString(refreshToken),
 		TokenHash: getRefreshTokenHashFromBytes(refreshToken),
-		ExpiresAt: time.Now().Add(refreshTokenExpirationTime),
-		CreatedAt: time.Now(),
+		ExpiresAt: iatTime.Add(refreshTokenExpirationTime),
+		CreatedAt: iatTime,
 	}, nil
 }
 

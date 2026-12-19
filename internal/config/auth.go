@@ -7,5 +7,6 @@ type Cypher struct {
 	SaltLength  uint32 `envconfig:"SALT_LENGTH" default:"16"`
 	KeyLength   uint32 `envconfig:"KEY_LENGTH"  default:"32"`
 
-	PrivateKey string `envconfig:"PRIVATE_KEY"`
+	PublicKey  string `split_words:"true" required:"true"`
+	PrivateKey string `split_words:"true" required:"true"`
 }

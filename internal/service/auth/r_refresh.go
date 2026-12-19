@@ -63,7 +63,7 @@ func (s *Service) Refresh(ctx context.Context, tokenBase64 string, audit models.
 	now := time.Now()
 	refreshToken.UsedAt = &now
 
-	err = s.txManager.ExecTokenTx(ctx, func(ctx context.Context, storages TxStorages) error {
+	err = s.txManager.ExecTx(ctx, func(ctx context.Context, storages TxStorages) error {
 		err := storages.UpdateRefreshToken(ctx, refreshToken)
 		if err != nil {
 			return fmt.Errorf("storages.UpdateRefreshToken(): %w", err)
@@ -77,7 +77,7 @@ func (s *Service) Refresh(ctx context.Context, tokenBase64 string, audit models.
 		return nil
 	})
 	if err != nil {
-		return models.UserTokens{}, fmt.Errorf("txManager.ExecTokenTx(): %w", err)
+		return models.UserTokens{}, fmt.Errorf("txManager.ExecTx(): %w", err)
 	}
 
 	fmt.Println(newRefreshToken.Token)

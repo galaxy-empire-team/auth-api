@@ -17,7 +17,7 @@ const (
 
 // createAccessToken creates a new access token for the given user ID.
 func (s *Service) createAccessToken(user models.User) (models.AccessToken, error) {
-	iatTime := time.Now()
+	iatTime := time.Now().UTC()
 	expTime := iatTime.Add(expirationTime)
 
 	// The subl field is necessary because I want to register users within sessions

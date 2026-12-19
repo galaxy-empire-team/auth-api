@@ -19,12 +19,12 @@ func New(connPool *db.ConnPool) *TxManager {
 	return &TxManager{pool: connPool}
 }
 
-func (m *TxManager) ExecTokenTx(
+func (m *TxManager) ExecTx(
 	ctx context.Context,
 	handler func(ctx context.Context, storages authservice.TxStorages) error,
 ) error {
 	return m.exec(ctx, func(tx pgx.Tx) error {
-		return handler(ctx, newTokenStorageSet(tx))
+		return handler(ctx, newStorageSet(tx))
 	})
 }
 

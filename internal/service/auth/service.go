@@ -24,13 +24,14 @@ type tokenStorage interface {
 
 // Separate storage methods that execute inside a transaction.
 type TxStorages interface {
+	SoftDeleteUser(ctx context.Context, userID uuid.UUID) error
 	RevokeAllUserTokens(ctx context.Context, userID uuid.UUID) error
 	SaveRefreshToken(ctx context.Context, refreshToken models.RefreshToken, audit models.Audit) error
 	UpdateRefreshToken(ctx context.Context, token models.RefreshToken) error
 }
 
 type txManager interface {
-	ExecTokenTx(ctx context.Context, fn func(ctx context.Context, storages TxStorages) error) error
+	ExecTx(ctx context.Context, fn func(ctx context.Context, storages TxStorages) error) error
 }
 
 type cfg struct {

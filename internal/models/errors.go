@@ -4,6 +4,7 @@ import "errors"
 
 var (
 	ErrUserNotFound      = errors.New("user not found")
+	ErrUserDeleted       = errors.New("user is deleted")
 	ErrLoginAlreadyTaken = errors.New("login already taken")
 	ErrInvalidPassword   = errors.New("invalid password")
 
