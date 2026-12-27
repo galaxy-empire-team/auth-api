@@ -15,7 +15,7 @@ func (s *UserStorage) GetUserByLogin(ctx context.Context, login string) (models.
 		SELECT 
 			id,
 			login,
-			password,
+			password_hash,
 			deleted_at
 		FROM auth.users WHERE login = $1
 	`

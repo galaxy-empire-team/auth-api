@@ -12,16 +12,16 @@ import (
 )
 
 const (
-	uniqueLoginConstraint = "unique_login"
+	uniqueLoginConstraint = "unique_login_lower"
 )
 
 func (s *UserStorage) SaveUser(ctx context.Context, user models.User) error {
 	const saveUserQuery = `
-		INSERT INTO auth.users (id, login, password)
-		VALUES ($1, $2, $3)
+		INSERT INTO auth.users (id, login, login_lower, password_hash)
+		VALUES ($1, $2, $3, $4)
 	`
 
-	_, err := s.DB.Exec(ctx, saveUserQuery, user.ID, user.Login, user.Password)
+	_, err := s.DB.Exec(ctx, saveUserQuery, user.ID, user.Login, user.LoginLower, user.Password)
 	if err != nil {
 		var pgErr *pgconn.PgError
 		if errors.As(err, &pgErr) {

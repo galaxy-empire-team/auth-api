@@ -7,8 +7,9 @@ import (
 )
 
 type User struct {
-	ID        uuid.UUID
-	Login     string
-	Password  string
-	DeletedAt *time.Time
+	ID         uuid.UUID
+	Login      string
+	LoginLower string
+	Password   string
+	DeletedAt  *time.Time
 }

@@ -3,6 +3,7 @@ package auth
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/google/uuid"
 
@@ -29,9 +30,10 @@ func (s *Service) Register(ctx context.Context, login string, password string) e
 	}
 
 	user := models.User{
-		ID:       userID,
-		Login:    login,
-		Password: encodedHash,
+		ID:         userID,
+		Login:      login,
+		LoginLower: strings.ToLower(login),
+		Password:   encodedHash,
 	}
 
 	err = s.userStorage.SaveUser(ctx, user)
